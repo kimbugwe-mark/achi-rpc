@@ -1,0 +1,10 @@
+{
+    "extends": "./tsconfig.json",
+    "compilerOptions": {
+        "paths": {
+            "@RPCInstance": [
+                "./src/node/function.node.ts",
+            ]
+        }
+    }
+}

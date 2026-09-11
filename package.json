@@ -1,0 +1,86 @@
+{
+  "name": "achi-rpc",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "An RPC library for Typescript and Javascript",
+  "author": {
+    "name": "Kimbugwe Mark",
+    "email": "markkimbugwe@gmail.com"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/kimbugwe-mark/achi-rpc#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kimbugwe-mark/achi-rpc.git"
+  },
+  "keywords": [
+    "worker threads",
+    "web worker",
+    "shared worker",
+    "remote procedure call",
+    "performance",
+    "rpc"
+  ],
+  "bugs": {
+    "url": "https://github.com/kimbugwe-mark/achi-rpc/issues"
+  },
+  "types": "./dist/node/index.d.mts",
+  "unpkg": "./dist/browser/index.iife.js",
+  "jsdelivr": "./dist/browser/index.iife.js",
+  "exports": {
+    ".": {
+      "types": "./dist/node/index.d.mts",
+      "node": {
+        "import": "./dist/node/index.mjs",
+        "require": "./dist/node/index.cjs",
+        "types": "./dist/node/index.d.mts"
+      },
+      "bun": {
+        "import": "./dist/browser/index.mjs",
+        "types": "./dist/browser/index.d.mts"
+      },
+      "deno": {
+        "import": "./dist/browser/index.mjs",
+        "types": "./dist/browser/index.d.mts"
+      },
+      "browser": {
+        "import": "./dist/browser/index.mjs",
+        "types": "./dist/browser/index.d.mts"
+      },
+      "default": "./dist/node/index.mjs"
+    },
+    "./node": {
+      "import": "./dist/node/index.mjs",
+      "require": "./dist/node/index.cjs",
+      "types": "./dist/node/index.d.mts"
+    },
+    "./browser": {
+      "import": "./dist/browser/index.mjs",
+      "types": "./dist/browser/index.d.mts"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "dev": "tsdown --watch",
+    "test": "vitest",
+    "typecheck": "tsc --noEmit",
+    "release": "bumpp",
+    "prepublishOnly": "pnpm run build",
+    "test:browser": "vitest --config=vitest.config.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.1.1",
+    "@vitest/browser-playwright": "^4.1.11",
+    "bumpp": "^11.1.0",
+    "es-check": "^9.7.1",
+    "es-check-min": "^1.0.11",
+    "happy-dom": "^9.0.0",
+    "tsdown": "^0.22.5",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.10"
+  }
+}

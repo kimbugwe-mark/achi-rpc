@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <header><h1>Iframe functions test</h1></header>
+    <script type="module">
+      import { RPCInstanceServer } from "../../../dist/browser/index.mjs";
+      import * as workerFunctions from "../../test-entities/functions.ts";
+      
+      const rpc = new RPCInstanceServer(window,'*');
+      for (const key of Object.keys(workerFunctions)) {
+        const instance = workerFunctions[key];
+        rpc.export(instance);
+      }
+    </script>
+  </body>
+</html>
