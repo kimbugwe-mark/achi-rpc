@@ -1,7 +1,7 @@
 {
   "name": "achi-rpc",
   "type": "module",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "An RPC library for Typescript and Javascript",
   "author": {
     "name": "Kimbugwe Mark",
